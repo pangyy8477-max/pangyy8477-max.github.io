@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>好习惯星星屋</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="好习惯养成网页">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Daily Habit Stars</p>
+          <h1>好习惯星星屋</h1>
+          <p class="subtitle">每天点亮一点点，成长就会发光。</p>
+        </div>
+        <div class="today-card" aria-live="polite">
+          <strong id="todayName">今天</strong>
+          <span id="todayDate">----年--月--日</span>
+        </div>
+      </header>
+
+      <section class="child-panel" aria-label="孩子选择">
+        <div class="child-panel-top">
+          <div>
+            <h2>选择孩子</h2>
+            <p>先选今天要记录的孩子，再点亮好习惯星星。</p>
+          </div>
+          <button class="profile-toggle" id="editProfile" type="button">编辑资料</button>
+        </div>
+
+        <div class="child-cards" id="childCards" aria-label="孩子列表"></div>
+
+        <div class="profile-editor" id="profileEditor" hidden>
+          <div class="avatar-wrap">
+            <img id="avatarPreview" alt="孩子头像" />
+            <label class="avatar-button" for="avatarInput">上传头像</label>
+            <input id="avatarInput" type="file" accept="image/*" />
+          </div>
+
+          <div class="profile-fields">
+            <label>
+              <span>孩子名字</span>
+              <input id="childName" type="text" maxlength="12" placeholder="输入名字" />
+            </label>
+
+            <label>
+              <span>切换孩子</span>
+              <select id="childSelect"></select>
+            </label>
+
+            <div class="gender-picker" aria-label="选择性别">
+              <button class="gender-option" data-gender="boy" type="button">男孩</button>
+              <button class="gender-option" data-gender="girl" type="button">女孩</button>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button class="primary" id="saveChild" type="button">保存资料</button>
+            <button class="soft" id="addChild" type="button">新增孩子</button>
+            <button class="ghost" id="deleteChild" type="button">删除孩子</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tracker">
+        <div class="tracker-top">
+          <div>
+            <h2>今日习惯</h2>
+            <p id="habitHint">选择日期类型后，点亮完成的习惯。</p>
+          </div>
+          <div class="score-badge">
+            <span id="dailyScore">0/7</span>
+            <small>今日星星</small>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="日期类型">
+          <button id="weekdayTab" class="tab active" data-mode="weekday" type="button" role="tab">
+            周一到周五
+          </button>
+          <button id="weekendTab" class="tab" data-mode="weekend" type="button" role="tab">
+            周六周日
+          </button>
+        </div>
+
+        <div class="date-row">
+          <label>
+            <span>记录日期</span>
+            <input id="recordDate" type="date" />
+          </label>
+          <button class="soft" id="jumpToday" type="button">回到今天</button>
+        </div>
+
+        <div class="habit-grid" id="habitGrid" aria-label="好习惯按钮"></div>
+      </section>
+
+      <section class="stats-panel" aria-label="统计">
+        <div class="stats-title">
+          <div>
+            <h2>成长统计</h2>
+            <p>按周、月、年看看累计点亮了多少颗星。</p>
+          </div>
+          <div class="stats-tabs" role="tablist" aria-label="统计范围">
+            <button class="stat-tab active" data-range="week" type="button">周</button>
+            <button class="stat-tab" data-range="month" type="button">月</button>
+            <button class="stat-tab" data-range="year" type="button">年</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong id="totalDone">0</strong>
+            <span>已完成</span>
+          </div>
+          <div class="stat-box">
+            <strong id="totalPossible">0</strong>
+            <span>可完成</span>
+          </div>
+          <div class="stat-box">
+            <strong id="finishRate">0%</strong>
+            <span>完成率</span>
+          </div>
+        </div>
+
+        <div class="chart" id="chart" aria-label="习惯完成统计图"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
